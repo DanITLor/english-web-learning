@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Web Learning</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f6ff;
+    color: #405477;
+}
+
+header {
+    background: linear-gradient(135deg, #8eb8f5, #c5dcff);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    background: white;
+}
+
+nav button, button {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 18px;
+    background: #7da6e8;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+nav button:hover, button:hover {
+    background: #557fc9;
+}
+
+.page {
+    display: none;
+    padding: 25px 15px;
+}
+
+.page.active {
+    display: block;
+}
+
+.card {
+    max-width: 750px;
+    margin: 20px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 5px 20px #d7e4f7;
+}
+
+h2 {
+    color: #527edb;
+}
+
+.home-item {
+    background: #edf4ff;
+    padding: 18px;
+    border-radius: 15px;
+    margin: 12px 0;
+}
+
+.flashcard {
+    width: 100%;
+    max-width: 420px;
+    height: 240px;
+    margin: 30px auto;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s;
+    transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    backface-visibility: hidden;
+    box-shadow: 0 5px 20px #cbdcf5;
+}
+
+.flashcard-front {
+    background: linear-gradient(135deg, #dceaff, #ffffff);
+}
+
+.flashcard-back {
+    background: linear-gradient(135deg, #638de0, #9bc5ff);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+.flashcard-front h3,
+.flashcard-back h3 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.flashcard-front p,
+.flashcard-back p {
+    font-size: 16px;
+}
+
+.topic {
+    background: #edf4ff;
+    padding: 18px;
+    border-radius: 15px;
+    margin: 12px 0;
+    text-align: left;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #b8cbea;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 350px;
+    margin: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8295b4;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>☁️ English Web Learning</h1>
+    <p>Learn English in a simple and fun way!</p>
+</header>
+
+<nav>
+    <button onclick="showPage('home')">🏠 Home</button>
+    <button onclick="showPage('flashcards')">📚 Flashcards</button>
+    <button onclick="showPage('quiz')">✏️ Quiz</button>
+    <button onclick="showPage('vocabulary')">📖 Vocabulary</button>
+    <button onclick="showPage('listening')">🎧 Listening</button>
+</nav>
+
+<section id="home" class="page active">
+    <div class="card">
+        <h2>Welcome to English Web Learning!</h2>
+        <p>Improve your English every day with fun activities.</p>
+
+        <div class="home-item">
+            📚 <b>Flashcards</b>
+            <p>Learn new English words and their meanings.</p>
+        </div>
+
+        <div class="home-item">
+            ✏️ <b>Quiz</b>
+            <p>Test your English knowledge.</p>
+        </div>
+
+        <div class="home-item">
+            📖 <b>Vocabulary</b>
+            <p>Explore useful English vocabulary.</p>
+        </div>
+
+        <div class="home-item">
+            🎧 <b>Listening</b>
+            <p>Practice listening and pronunciation.</p>
+        </div>
+    </div>
+</section>
+
+<section id="flashcards" class="page">
+    <div class="card">
+        <h2>📚 Flashcards</h2>
+        <p>Click the card to reveal the meaning!</p>
+
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <h3 id="word">Beautiful</h3>
+                    <p>Tap to reveal the meaning</p>
+                </div>
+
+                <div class="flashcard-back">
+                    <h3 id="word-back">Beautiful</h3>
+                    <p id="meaning">Xinh đẹp</p>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="speakWord()">🔊 Listen</button>
+        <br><br>
+        <button onclick="changeWord(-1)">← Previous</button>
+        <button onclick="changeWord(1)">Next →</button>
+
+        <p id="word-count">1 / 10</p>
+    </div>
+</section>
+
+<section id="quiz" class="page">
+    <div class="card">
+        <h2>✏️ English Quiz</h2>
+        <p id="question"></p>
+        <div id="answers"></div>
+        <p id="quiz-result"></p>
+        <button onclick="nextQuestion()">Next question →</button>
+    </div>
+</section>
+
+<section id="vocabulary" class="page">
+    <div class="card">
+        <h2>📖 Vocabulary</h2>
+
+        <div class="topic">
+            <h3>🌸 Daily Life</h3>
+            <p>Beautiful – Xinh đẹp</p>
+            <p>Friendly – Thân thiện</p>
+            <p>Comfortable – Thoải mái</p>
+        </div>
+
+        <div class="topic">
+            <h3>🌍 Environment</h3>
+            <p>Pollution – Ô nhiễm</p>
+            <p>Environment – Môi trường</p>
+            <p>Protect – Bảo vệ</p>
+        </div>
+
+        <div class="topic">
+            <h3>🎓 Education</h3>
+            <p>Knowledge – Kiến thức</p>
+            <p>Improve – Cải thiện</p>
+            <p>Practice – Luyện tập</p>
+        </div>
+    </div>
+</section>
+
+<section id="listening" class="page">
+    <div class="card">
+        <h2>🎧 Listening & Pronunciation</h2>
+        <p>Enter an English word or sentence:</p>
+        <input id="listen-text" type="text" placeholder="Type something in English...">
+        <br>
+        <button onclick="listenText()">🔊 Listen</button>
+    </div>
+</section>
+
+<footer>
+    <p>Made with 💙 for English learners</p>
+</footer>
+
+<script>
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+}
+
+const words = [
+    ["Beautiful", "Xinh đẹp"],
+    ["Friendly", "Thân thiện"],
+    ["Improve", "Cải thiện"],
+    ["Knowledge", "Kiến thức"],
+    ["Environment", "Môi trường"],
+    ["Comfortable", "Thoải mái"],
+    ["Important", "Quan trọng"],
+    ["Successful", "Thành công"],
+    ["Protect", "Bảo vệ"],
+    ["Practice", "Luyện tập"]
+];
+
+let wordIndex = 0;
+let revealed = false;
+
+function updateCard() {
+    document.getElementById("word").textContent = words[wordIndex][0];
+    document.getElementById("word-back").textContent = words[wordIndex][0];
+    document.getElementById("meaning").textContent = words[wordIndex][1];
+
+    document.getElementById("flashcard").classList.toggle("flipped", revealed);
+
+    document.getElementById("word-count").textContent =
+        (wordIndex + 1) + " / " + words.length;
+}
+
+function flipCard() {
+    revealed = !revealed;
+    updateCard();
+}
+
+function changeWord(direction) {
+    wordIndex += direction;
+
+    if (wordIndex < 0) wordIndex = words.length - 1;
+    if (wordIndex >= words.length) wordIndex = 0;
+
+    revealed = false;
+    updateCard();
+}
+
+function speakWord() {
+    const speech = new SpeechSynthesisUtterance(words[wordIndex][0]);
+    speech.lang = "en-US";
+    speechSynthesis.speak(speech);
+}
+
+const questions = [
+    {
+        q: "What is the meaning of 'Beautiful'?",
+        a: ["Xinh đẹp", "Buồn", "Nhanh"],
+        correct: 0
+    },
+    {
+        q: "Choose the correct word: I ___ English every day.",
+        a: ["practice", "practices", "practicing"],
+        correct: 0
+    },
+    {
+        q: "What is the opposite of 'Important'?",
+        a: ["Useful", "Unimportant", "Beautiful"],
+        correct: 1
+    },
+    {
+        q: "What does 'Friendly' mean?",
+        a: ["Thân thiện", "Thông minh", "Khó khăn"],
+        correct: 0
+    },
+    {
+        q: "Which word means 'Môi trường'?",
+        a: ["Knowledge", "Environment", "Practice"],
+        correct: 1
+    }
+];
+
+let questionIndex = 0;
+
+function showQuestion() {
+    const q = questions[questionIndex];
+
+    document.getElementById("question").textContent =
+        (questionIndex + 1) + ". " + q.q;
+
+    document.getElementById("quiz-result").textContent = "";
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    q.a.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.textContent = answer;
+        button.style.margin = "7px";
+
+        button.onclick = function() {
+            const result = document.getElementById("quiz-result");
+
+            if (index === q.correct) {
+                result.textContent = "🎉 Correct! Well done!";
+            } else {
+                result.textContent = "❌ Try again!";
+            }
+        };
+
+        answers.appendChild(button);
+    });
+}
+
+function nextQuestion() {
+    questionIndex++;
+
+    if (questionIndex >= questions.length) {
+        questionIndex = 0;
+    }
+
+    showQuestion();
+}
+
+function listenText() {
+    const text = document.getElementById("listen-text").value.trim();
+
+    if (text === "") {
+        alert("Please enter an English word or sentence!");
+        return;
+    }
+
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    speechSynthesis.speak(speech);
+}
+
+updateCard();
+showQuestion();
+</script>
+
+</body>
+</html>
